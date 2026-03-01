@@ -5,3 +5,7 @@
 .form {
   max-width: 480px;
 }
+
+.form :global(.input__icon) {
+  cursor: pointer;
+}

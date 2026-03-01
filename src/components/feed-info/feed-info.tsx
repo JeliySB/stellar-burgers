@@ -1,5 +1,5 @@
 import { FC } from 'react';
-
+import { useSelector } from '../../services/store';
 import { TOrder } from '@utils-types';
 import { FeedInfoUI } from '../ui/feed-info';
 
@@ -10,19 +10,21 @@ const getOrders = (orders: TOrder[], status: string): number[] =>
     .slice(0, 20);
 
 export const FeedInfo: FC = () => {
-  /** TODO: взять переменные из стора */
-  const orders: TOrder[] = [];
-  const feed = {};
+  const { feed, total, totalToday } = useSelector((state) => state.order);
 
-  const readyOrders = getOrders(orders, 'done');
+  const feedStats = {
+    total,
+    totalToday
+  };
 
-  const pendingOrders = getOrders(orders, 'pending');
+  const readyOrders = getOrders(feed, 'done');
+  const pendingOrders = getOrders(feed, 'pending');
 
   return (
     <FeedInfoUI
       readyOrders={readyOrders}
       pendingOrders={pendingOrders}
-      feed={feed}
+      feed={feedStats}
     />
   );
 };

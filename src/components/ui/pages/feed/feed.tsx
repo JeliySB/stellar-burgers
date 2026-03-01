@@ -13,6 +13,7 @@ export const FeedUI: FC<FeedUIProps> = memo(({ orders, handleGetFeeds }) => (
         Лента заказов
       </h1>
       <RefreshButton
+        htmlType='button'
         text='Обновить'
         onClick={handleGetFeeds}
         extraClass={'ml-30'}
