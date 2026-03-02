@@ -29,6 +29,7 @@ const App = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
+  const orderNumber = location.pathname.split('/').pop();
   const background = location.state?.background;
 
   useEffect(() => {
@@ -37,7 +38,6 @@ const App = () => {
   }, [dispatch]);
 
   const { loading, error } = useSelector((state) => state.ingredients);
-
   const closeModal = () => navigate(-1);
 
   return (
@@ -84,7 +84,6 @@ const App = () => {
           }
         />
 
-        {/* даные */}
         <Route path='/ingredients/:id' element={<IngredientDetails />} />
         <Route path='/feed/:number' element={<OrderInfo />} />
 
@@ -97,7 +96,7 @@ const App = () => {
         <Route path='*' element={<NotFound404 />} />
       </Routes>
 
-      {/* окна */}
+      {/* Модальные окна */}
       {background && (
         <Routes>
           <Route
@@ -111,7 +110,7 @@ const App = () => {
           <Route
             path='/feed/:number'
             element={
-              <Modal title='Информация о заказе' onClose={closeModal}>
+              <Modal title={`#${orderNumber}`} onClose={closeModal}>
                 <OrderInfo />
               </Modal>
             }
@@ -120,7 +119,7 @@ const App = () => {
             path='/profile/orders/:number'
             element={
               <ProtectedRoute>
-                <Modal title='Информация о заказе' onClose={closeModal}>
+                <Modal title={`#${orderNumber}`} onClose={closeModal}>
                   <OrderInfo />
                 </Modal>
               </ProtectedRoute>
