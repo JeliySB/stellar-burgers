@@ -10,7 +10,7 @@ import userReducer from '../slices/userSlice';
 import constructorReducer from '../slices/constructorSlice';
 import orderReducer from '../slices/orderSlice';
 
-const rootReducer = combineReducers({
+export const rootReducer = combineReducers({
   ingredients: ingredientsReducer,
   user: userReducer,
   burgerConstructor: constructorReducer,
